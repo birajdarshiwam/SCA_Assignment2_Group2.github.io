@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indus Motors — Inventory Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0C1C35;
+    --navy2:  #142240;
+    --teal:   #0A8A7A;
+    --teal2:  #0EC4AE;
+    --cream:  #F6F2EB;
+    --stone:  #E8E2D8;
+    --slate:  #6B7A94;
+    --white:  #FFFFFF;
+    --accent: #E87040;
+    --green:  #1E7A5A;
+    --red:    #C0392B;
+    --amber:  #D4862A;
+    --ink:    #1A2740;
+    --slide-w: 1280px;
+    --slide-h: 720px;
+  }
+
+  html, body {
+    background: #111;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+  }
+
+  /* ── Deck container ── */
+  #deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0;
+  }
+
+  /* ── Slide base ── */
+  .slide {
+    width: var(--slide-w);
+    height: var(--slide-h);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  /* ══════════════════════════════════════════
+     SLIDE 1 — TITLE
+  ══════════════════════════════════════════ */
+  #s1 {
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #s1 .left {
+    padding: 72px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  #s1 .tag {
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    color: var(--teal2);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  #s1 h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 74px;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  #s1 h1 em {
+    font-style: italic;
+    color: var(--teal2);
+  }
+
+  #s1 .subtitle {
+    font-size: 15px;
+    color: var(--teal);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    margin-bottom: 48px;
+  }
+
+  #s1 .rule {
+    width: 48px;
+    height: 2px;
+    background: var(--teal);
+    margin-bottom: 28px;
+  }
+
+  #s1 .desc {
+    font-size: 13px;
+    color: var(--slate);
+    line-height: 1.7;
+    max-width: 380px;
+  }
+
+  #s1 .prof {
+    margin-top: auto;
+    padding-top: 48px;
+    font-size: 11px;
+    color: var(--slate);
+    font-style: italic;
+  }
+
+  #s1 .right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Kerala map/network visual */
+  #s1 .network {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #s1 .right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10,138,122,0.12) 0%, transparent 60%);
+  }
+
+  /* Dot grid texture */
+  #s1 .dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(14,196,174,0.18) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Stats overlay on right */
+  #s1 .stats-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 64px;
+  }
+
+  #s1 .stat-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(14,196,174,0.15);
+    border-radius: 8px;
+    padding: 24px 20px;
+  }
+
+  #s1 .stat-box .val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--teal2);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  #s1 .stat-box .lbl {
+    font-size: 10px;
+    color: var(--slate);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  #s1 .vertical-line {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--teal2), var(--teal));
+  }
+
+  /* ══════════════════════════════════════════
+     SLIDE 2 — DIAGNOSIS
+  ══════════════════════════════════════════ */
+  #s2 {
+    background: var(--cream);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+
+  #s2 .s-header {
+    background: var(--navy);
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  #s2 .s-header .h-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  #s2 .s-header .h-sub {
+    font-size: 11px;
+    color: var(--slate);
+  }
+
+  #s2 .body {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  #s2 .divider { background: #D8D2C8; }
+
+  #s2 .panel {
+    padding: 36px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden;
+  }
+
+  #s2 .p-label {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    font-weight: 600;
+    color: var(--teal);
+    text-transform: uppercase;
+  }
+
+  #s2 .p-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  /* Velocity bars */
+  .vel-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .vel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .vel-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .vel-parts {
+    font-size: 10px;
+    color: var(--slate);
+    font-style: italic;
+  }
+  .vel-bar-track {
+    height: 7px;
+    background: #E2DDD5;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .vel-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease;
+  }
+  .vel-sub {
+    font-size: 10px;
+    color: var(--slate);
+  }
+
+  .insight-box {
+    background: white;
+    border-left: 3px solid var(--teal);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin-top: auto;
+  }
+  .insight-box p {
+    font-size: 10.5px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .insight-box strong { color: var(--teal); }
+
+  /* Zone bars */
+  .zone-item {
+    display: grid;
+    grid-template-columns: 90px 1fr 48px;
+    align-items: center;
+    gap: 12px;
+  }
+  .zone-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .zone-bar-track {
+    height: 8px;
+    background: #E2DDD5;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .zone-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+  .zone-ei {
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+  }
+  .zone-note {
+    grid-column: 2 / 4;
+    font-size: 9.5px;
+    color: var(--slate);
+    font-style: italic;
+    margin-top: -6px;
+  }
+
+  /* ══════════════════════════════════════════
+     SLIDE 3 — PROBLEM QUANTIFIED
+  ══════════════════════════════════════════ */
+  #s3 {
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+  }
+
+  #s3 .s3-top {
+    padding: 36px 52px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  #s3 .s3-top .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--slate);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  #s3 .s3-top h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  #s3 .s3-top h2 em { color: var(--teal2); font-style: italic; }
+
+  #s3 .rule { width: 100%; height: 1px; background: rgba(255,255,255,0.07); flex-shrink: 0; }
+
+  /* Big 3 stats */
+  #s3 .big-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 20px 52px 0;
+    flex-shrink: 0;
+  }
+
+  .big-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .big-stat::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .big-stat.warn::before { background: var(--accent); }
+  .big-stat.danger::before { background: var(--red); }
+
+  .big-stat .sv {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .big-stat.danger .sv { color: var(--red); }
+
+  .big-stat .su { font-size: 11px; color: var(--slate); }
+  .big-stat .sc { font-size: 10px; color: rgba(255,255,255,0.45); line-height: 1.4; margin-top: 4px; }
+
+  /* BWE section */
+  #s3 .bwe-section {
+    padding: 16px 52px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+  }
+
+  .bwe-label {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--slate);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .bwe-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    flex: 1;
+  }
+
+  .bwe-card {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .bwe-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .bwe-part { font-size: 13px; font-weight: 600; color: var(--white); }
+  .bwe-desc { font-size: 10px; color: var(--slate); }
+  .bwe-ratio {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    line-height: 1;
+  }
+  .bwe-surplus { font-size: 10px; color: rgba(255,255,255,0.4); }
+  .bwe-cause {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 5px 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.06);
+    width: fit-content;
+    margin-top: auto;
+  }
+  .bwe-interp { font-size: 9px; color: rgba(255,255,255,0.3); font-style: italic; }
+
+  .bwe-footnote {
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    font-style: italic;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 10px;
+    flex-shrink: 0;
+  }
+  .bwe-footnote strong { color: var(--teal2); }
+
+  /* ══════════════════════════════════════════
+     SLIDE 4 — RECOMMENDATIONS
+  ══════════════════════════════════════════ */
+  #s4 {
+    background: var(--cream);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+
+  #s4 .s-header {
+    background: var(--navy);
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  #s4 .s-header .h-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  #s4 .s-header .h-meta {
+    font-size: 11px;
+    color: var(--slate);
+  }
+
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    padding: 28px 44px 0;
+    flex: 1;
+  }
+
+  .module-card {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    position: relative;
+  }
+
+  .module-accent {
+    height: 5px;
+    flex-shrink: 0;
+  }
+
+  .module-body {
+    padding: 20px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+  }
+
+  .module-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 44px;
+    line-height: 1;
+    opacity: 0.12;
+    position: absolute;
+    top: 10px;
+    right: 16px;
+  }
+
+  .module-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+    max-width: 200px;
+  }
+
+  .module-formula {
+    background: #F0EDE7;
+    border-radius: 5px;
+    padding: 9px 12px;
+  }
+  .module-formula .f-text {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--navy);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.2px;
+    line-height: 1.4;
+  }
+  .module-formula .f-note {
+    font-size: 9px;
+    color: var(--slate);
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  .module-detail {
+    font-size: 10px;
+    color: #5A6270;
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  /* Bottom metrics strip */
+  .metrics-strip {
+    background: var(--navy);
+    height: 72px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 20px;
+    flex-shrink: 0;
+  }
+
+  .metric-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 28px;
+    border-right: 1px solid rgba(255,255,255,0.07);
+  }
+  .metric-item:last-child { border-right: none; }
+
+  .metric-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--teal2);
+    white-space: nowrap;
+  }
+
+  .metric-lbl {
+    font-size: 10px;
+    color: var(--slate);
+    line-height: 1.4;
+  }
+
+  /* Print / PDF styles */
+  @media print {
+    html, body { background: white; }
+    .slide {
+      width: 100%;
+      height: 100vh;
+      page-break-after: always;
+      break-after: page;
+    }
+    #deck { gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- ══ SLIDE 1: TITLE ══ -->
+  <div class="slide" id="s1">
+    <div class="vertical-line"></div>
+    <div class="left">
+      <div class="tag">Supply Chain Analytics &nbsp;·&nbsp; Group 2</div>
+      <h1>Indus<br><em>Motors</em></h1>
+      <div class="subtitle">Inventory Management Analysis</div>
+      <div class="rule"></div>
+      <p class="desc">A data-driven approach to spare parts optimisation across Indus Motors' 5-zone Kerala network — locating dead stock, fixing procurement, and building a smarter ERP.</p>
+      <p class="prof">Presented to Prof. Sushil Punia</p>
+    </div>
+
+    <div class="right">
+      <div class="dots"></div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="val">10,704</div>
+          <div class="lbl">Kannur SKUs analysed</div>
+        </div>
+        <div class="stat-box">
+          <div class="val">₹84.9L</div>
+          <div class="lbl">Dead stock capital locked</div>
+        </div>
+        <div class="stat-box">
+          <div class="val">5</div>
+          <div class="lbl">Zones &amp; 76 workshops</div>
+        </div>
+        <div class="stat-box">
+          <div class="val">EI 0.80<br>→ 1.46</div>
+          <div class="lbl">Kannur → Kottayam efficiency target</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 2: DIAGNOSIS ══ -->
+  <div class="slide" id="s2">
+    <div class="s-header">
+      <div class="h-title">The Diagnosis</div>
+      <div class="h-sub">Why do parts move fast or slow? &nbsp;·&nbsp; Why are some zones better?</div>
+    </div>
+
+    <div class="body">
+      <!-- Left: Part Velocity -->
+      <div class="panel">
+        <div class="p-label">Part Velocity Drivers</div>
+        <div class="p-title">What determines<br>inventory turns?</div>
+
+        <div class="vel-item">
+          <div class="vel-header">
+            <span class="vel-name" style="color:var(--green)">Fast &nbsp;·&nbsp; &gt;20 units/yr</span>
+            <span class="vel-parts">SL42 · BY90 · AJ41</span>
+          </div>
+          <div class="vel-bar-track"><div class="vel-bar-fill" style="width:90%;background:var(--green)"></div></div>
+          <div class="vel-sub">High volume · multi-model fitment · predictable demand signal</div>
+        </div>
+
+        <div class="vel-item">
+          <div class="vel-header">
+            <span class="vel-name" style="color:var(--amber)">Slow &nbsp;·&nbsp; 8–19 units/yr</span>
+            <span class="vel-parts">YS29 · KI77</span>
+          </div>
+          <div class="vel-bar-track"><div class="vel-bar-fill" style="width:52%;background:var(--amber)"></div></div>
+          <div class="vel-sub">Seasonal or model-specific demand · limited zone fleet population</div>
+        </div>
+
+        <div class="vel-item">
+          <div class="vel-header">
+            <span class="vel-name" style="color:var(--red)">Non-moving &nbsp;·&nbsp; &lt;8 units/yr</span>
+            <span class="vel-parts">AM63 · NG12 · XN06</span>
+          </div>
+          <div class="vel-bar-track"><div class="vel-bar-fill" style="width:20%;background:var(--red)"></div></div>
+          <div class="vel-sub">OEM push-ordering or lumpy/event-driven demand (Vital parts)</div>
+        </div>
+
+        <div class="insight-box">
+          <p><strong>Counter-intuitive:</strong> Higher-price parts (&gt;₹10K) in Kannur average <strong>16.9× turns</strong> — they are ordered on-demand and consumed immediately, leaving no residual stock. The dead stock problem is in cheap commodity parts by count, not by value.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Right: Zone Efficiency -->
+      <div class="panel">
+        <div class="p-label">Zone Efficiency Index &nbsp;=&nbsp; Volume Share % ÷ Value Share %</div>
+        <div class="p-title">Which hubs are<br>most efficient?</div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;flex:1">
+          <div class="zone-item">
+            <div class="zone-name">Kottayam</div>
+            <div class="zone-bar-track"><div class="zone-bar-fill" style="width:100%;background:var(--green)"></div></div>
+            <div class="zone-ei" style="color:var(--green)">1.46</div>
+            <div class="zone-note">Benchmark — 18 workshops · highest throughput per ₹M held</div>
+          </div>
+          <div class="zone-item">
+            <div class="zone-name">Trivandrum</div>
+            <div class="zone-bar-track"><div class="zone-bar-fill" style="width:91%;background:var(--green)"></div></div>
+            <div class="zone-ei" style="color:var(--green)">1.33</div>
+            <div class="zone-note">Efficient — 18 workshops · dense service demand in south Kerala</div>
+          </div>
+          <div class="zone-item">
+            <div class="zone-name">Cochin</div>
+            <div class="zone-bar-track"><div class="zone-bar-fill" style="width:63%;background:var(--amber)"></div></div>
+            <div class="zone-ei" style="color:var(--amber)">0.92</div>
+            <div class="zone-note">Near-average — 23 workshops · largest cluster, best absorption capacity</div>
+          </div>
+          <div class="zone-item">
+            <div class="zone-name">Kannur</div>
+            <div class="zone-bar-track"><div class="zone-bar-fill" style="width:55%;background:var(--red)"></div></div>
+            <div class="zone-ei" style="color:var(--red)">0.80</div>
+            <div class="zone-note">Over-stocked — only 9 workshops · ₹2.41M stock per workshop vs ₹0.95M avg</div>
+          </div>
+          <div class="zone-item">
+            <div class="zone-name">Calicut</div>
+            <div class="zone-bar-track"><div class="zone-bar-fill" style="width:50%;background:var(--red)"></div></div>
+            <div class="zone-ei" style="color:var(--red)">0.73</div>
+            <div class="zone-note">Highest value zone (₹26.65M) but turnover does not justify it</div>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <p><strong>Key insight:</strong> Zone inefficiency is a downstream symptom of procurement decisions — not warehouse management quality. Zones with more OEM push-orders and model-specific dead stock appear inefficient regardless of how they are run.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 3: PROBLEM QUANTIFIED ══ -->
+  <div class="slide" id="s3">
+    <div class="s3-top">
+      <div class="eyebrow">The Problem — Quantified</div>
+      <h2>Dead stock, procurement amplification<br>and a <em>broken ordering signal</em></h2>
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="big-stats">
+      <div class="big-stat warn">
+        <div class="sv">6,951</div>
+        <div class="su">Non-moving SKUs with stock &gt; 0</div>
+        <div class="sc">Annual consumption &lt;8 units/yr · Kannur zone · 5,079 have zero consumption</div>
+      </div>
+      <div class="big-stat warn">
+        <div class="sv">₹84.9L</div>
+        <div class="su">Capital locked in dead stock</div>
+        <div class="sc">Kannur alone · Calicut (₹26.65M total) would yield proportionally more</div>
+      </div>
+      <div class="big-stat danger">
+        <div class="sv">~84%</div>
+        <div class="su">Implied fill rate (lower bound)</div>
+        <div class="sc">1,207 of 7,656 SKUs: inv = 0 while sales &gt; 0 · Industry benchmark: 95%+</div>
+      </div>
+    </div>
+
+    <div class="bwe-section">
+      <div class="bwe-label">Bullwhip Effect Ratio &nbsp;·&nbsp; VAR(Procurement) ÷ VAR(Demand) &nbsp;·&nbsp; ideal = 1.0</div>
+
+      <div class="bwe-cards">
+        <div class="bwe-card" style="border-top: 3px solid var(--red)">
+          <div class="bwe-part">AM63</div>
+          <div class="bwe-desc">Exhaust Pipe Assembly</div>
+          <div class="bwe-ratio" style="color:var(--red)">44.6×</div>
+          <div class="bwe-surplus">Net surplus: +45 units</div>
+          <div class="bwe-cause" style="color:var(--red)">OEM push-order</div>
+          <div class="bwe-interp">Procurement variance 44× demand — measurable proof of push-ordering, not uncertain demand</div>
+        </div>
+        <div class="bwe-card" style="border-top: 3px solid var(--accent)">
+          <div class="bwe-part">KI77</div>
+          <div class="bwe-desc">Half Engine SDT Kit</div>
+          <div class="bwe-ratio" style="color:var(--accent)">7.0×</div>
+          <div class="bwe-surplus">Net surplus: +28 units</div>
+          <div class="bwe-cause" style="color:var(--accent)">Order batching</div>
+          <div class="bwe-interp">Tue/Thu/Sat ordering calendar creates procurement spikes on otherwise smooth demand</div>
+        </div>
+        <div class="bwe-card" style="border-top: 3px solid #4A6080">
+          <div class="bwe-part">SA15</div>
+          <div class="bwe-desc">Actuator Axle Set</div>
+          <div class="bwe-ratio" style="color:#8B9BB4">1.1×</div>
+          <div class="bwe-surplus">Net surplus: −4,429 units</div>
+          <div class="bwe-cause" style="color:#8B9BB4">Under-ordering</div>
+          <div class="bwe-interp">Low BWE but massive stock drawdown — closing stock 4,758 is 7.7 months supply</div>
+        </div>
+        <div class="bwe-card" style="border-top: 3px solid var(--teal)">
+          <div class="bwe-part">SL42</div>
+          <div class="bwe-desc">Pump Assembly Module</div>
+          <div class="bwe-ratio" style="color:var(--teal2)">0.89×</div>
+          <div class="bwe-surplus">Net surplus: −1,038 units</div>
+          <div class="bwe-cause" style="color:var(--teal2)">Best-managed ✓</div>
+          <div class="bwe-interp">Internal benchmark — procurement closely mirrors consumption. Policy worth replicating.</div>
+        </div>
+      </div>
+
+      <div class="bwe-footnote">
+        Parts where <strong>BWE &gt; 3 AND FSN = N</strong> are the highest-priority flush candidates — both diagnostics confirm procurement is the cause, not demand uncertainty.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 4: RECOMMENDATIONS ══ -->
+  <div class="slide" id="s4">
+    <div class="s-header">
+      <div class="h-title">What We Recommend</div>
+      <div class="h-meta">4 ERP modules &nbsp;·&nbsp; ₹9.79M recoverable &nbsp;·&nbsp; Kannur → Kottayam efficiency</div>
+    </div>
+
+    <div class="module-grid">
+
+      <div class="module-card">
+        <div class="module-accent" style="background:var(--teal)"></div>
+        <div class="module-body">
+          <div class="module-num" style="color:var(--teal)">01</div>
+          <div class="module-title">Dynamic Reorder Policy</div>
+          <div class="module-formula">
+            <div class="f-text">ROP = d(R+LT) + z·σ·√(R+LT)</div>
+            <div class="f-note">Order Qty = min(need, 3 × EOQ)</div>
+          </div>
+          <div class="module-detail">
+            Caps BY90 from 41× to ≤3× EOQ. VED override ensures Vital parts always maintain safety stock floor regardless of turns. Directly breaks the Bullwhip amplification chain at source.
+          </div>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-accent" style="background:var(--accent)"></div>
+        <div class="module-body">
+          <div class="module-num" style="color:var(--accent)">02</div>
+          <div class="module-title">Dead Stock Alert + Lateral Transfer</div>
+          <div class="module-formula">
+            <div class="f-text">MoS = Closing ÷ Avg Monthly Demand</div>
+            <div class="f-note">MoS&gt;6 in A + MoS&lt;1 in B → transfer</div>
+          </div>
+          <div class="module-detail">
+            Automates Unni's manual ERP pull into a monthly batch job. BWE&gt;3 + FSN=N routes to Jaleel for Maruti negotiation rather than internal transfer. Uses Indus' own 13-vehicle fleet.
+          </div>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-accent" style="background:var(--slate)"></div>
+        <div class="module-body">
+          <div class="module-num" style="color:var(--slate)">03</div>
+          <div class="module-title">Demand Classification Engine</div>
+          <div class="module-formula">
+            <div class="f-text">ADI × CV² → Croston / SES / Naïve</div>
+            <div class="f-note">BWE as monthly KPI — flag if &gt; 2.0</div>
+          </div>
+          <div class="module-detail">
+            Replaces uniform MA(6). Reduces KI77 MAPE from 105.6% → 72.8% (SES). AM63's BWE of 44.6 would have triggered a flag months before the 45-unit surplus accumulated.
+          </div>
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-accent" style="background:var(--green)"></div>
+        <div class="module-body">
+          <div class="module-num" style="color:var(--green)">04</div>
+          <div class="module-title">Zone Efficiency Dashboard</div>
+          <div class="module-formula">
+            <div class="f-text">EI = Volume Share % ÷ Value Share %</div>
+            <div class="f-note">Target: all zones EI between 1.0–1.5</div>
+          </div>
+          <div class="module-detail">
+            Kannur EI 0.80 → Kottayam 1.46 frees ₹9.79M via lateral transfer. Tracks BWE per zone as a system health metric — rising BWE signals the ordering system is getting worse, not better.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="metrics-strip">
+      <div class="metric-item">
+        <div class="metric-val">₹84.9L</div>
+        <div class="metric-lbl">Dead stock freed<br>Kannur alone</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">₹9.79M</div>
+        <div class="metric-lbl">Recoverable via<br>zone rebalancing</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">95%+</div>
+        <div class="metric-lbl">Fill rate target<br>(currently ~84%)</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val">41x → 3x</div>
+        <div class="metric-lbl">BY90 ordering ratio<br>after EOQ cap</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
